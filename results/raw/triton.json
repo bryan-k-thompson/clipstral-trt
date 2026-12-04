@@ -1,0 +1,76 @@
+{
+  "text": {
+    "e2e": [
+      {
+        "batch": 1,
+        "p50_ms": 4.596,
+        "p95_ms": 5.287,
+        "items_per_s": 209.3,
+        "n": 50,
+        "concurrency": 1
+      },
+      {
+        "batch": 8,
+        "p50_ms": 5.261,
+        "p95_ms": 5.636,
+        "items_per_s": 1521.0,
+        "n": 50,
+        "concurrency": 1
+      },
+      {
+        "batch": 32,
+        "p50_ms": 6.622,
+        "p95_ms": 7.162,
+        "items_per_s": 4780.1,
+        "n": 50,
+        "concurrency": 1
+      },
+      {
+        "batch": 1,
+        "p50_ms": 5.469,
+        "p95_ms": 13.084,
+        "items_per_s": 1204.4,
+        "n": 320,
+        "concurrency": 8
+      }
+    ]
+  },
+  "image": {
+    "e2e": [
+      {
+        "batch": 1,
+        "p50_ms": 19.989,
+        "p95_ms": 22.605,
+        "items_per_s": 48.9,
+        "n": 50,
+        "concurrency": 1
+      },
+      {
+        "batch": 8,
+        "p50_ms": 112.018,
+        "p95_ms": 119.806,
+        "items_per_s": 71.1,
+        "n": 50,
+        "concurrency": 1
+      },
+      {
+        "batch": 32,
+        "p50_ms": 542.745,
+        "p95_ms": 581.832,
+        "items_per_s": 58.7,
+        "n": 50,
+        "concurrency": 1
+      },
+      {
+        "batch": 1,
+        "p50_ms": 59.102,
+        "p95_ms": 67.259,
+        "items_per_s": 142.9,
+        "n": 320,
+        "concurrency": 8
+      }
+    ]
+  },
+  "vram_mib": 4069,
+  "vram_idle_mib": 2886
+}

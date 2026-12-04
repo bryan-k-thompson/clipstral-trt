@@ -1,0 +1,6 @@
+name: "image_pre"
+backend: "python"
+max_batch_size: 32
+input [ { name: "IMAGE" data_type: TYPE_STRING dims: [ 1 ] } ]
+output [ { name: "pixel_values" data_type: TYPE_FP32 dims: [ 3, 448, 448 ] } ]
+instance_group [ { kind: KIND_CPU count: 4 } ]

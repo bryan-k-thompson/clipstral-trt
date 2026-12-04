@@ -1,0 +1,15 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v110100] [b106] # trtexec --onnx=models/onnx/text.onnx --saveEngine=engines/text.plan --minShapes=input_ids:1x2,attention_mask:1x2 --optShapes=input_ids:8x32,attention_mask:8x32 --maxShapes=input_ids:32x128,attention_mask:32x128 --memPoolSize=workspace:4096M --timingCacheFile=engines/timing.cache --skipInference
+[12/04/2026-03:32:08] [I] [TRT] Total Weights Memory: 1565366400 bytes
+[12/04/2026-03:32:08] [I] [TRT] Compiler backend is used during engine execution.
+[12/04/2026-03:32:08] [I] [TRT] Engine generation completed in 10.6277 seconds.
+[12/04/2026-03:32:08] [I] [TRT] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 0 MiB, GPU 1492 MiB
+[12/04/2026-03:32:13] [I] Created engine with size: 1495.59 MiB
+[12/04/2026-03:32:13] [I] Engine built in 16.0639 sec.
+[12/04/2026-03:32:13] [W] [TRT] Could not read cache from: engines/timing.cache. A new cache will be generated and written.
+[12/04/2026-03:32:13] [I] [TRT] Serialized 741 bytes of code generator cache.
+[12/04/2026-03:32:13] [I] [TRT] Serialized 557994 bytes of compilation cache.
+[12/04/2026-03:32:13] [I] [TRT] Serialized 0 timing cache entries
+[12/04/2026-03:32:13] [I] [TRT] Saved 558903 bytes of timing cache to engines/timing.cache
+[12/04/2026-03:32:17] [I] Engine deserialized in 1.62482 sec.
+[12/04/2026-03:32:17] [I] Skipped inference phase since --skipInference is added.
+&&&& PASSED TensorRT.trtexec [TensorRT v110100] [b106] # trtexec --onnx=models/onnx/text.onnx --saveEngine=engines/text.plan --minShapes=input_ids:1x2,attention_mask:1x2 --optShapes=input_ids:8x32,attention_mask:8x32 --maxShapes=input_ids:32x128,attention_mask:32x128 --memPoolSize=workspace:4096M --timingCacheFile=engines/timing.cache --skipInference

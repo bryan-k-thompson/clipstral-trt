@@ -1,0 +1,72 @@
+{
+  "thresholds": {
+    "min_cos": 0.99,
+    "mean_cos": 0.995
+  },
+  "cosine_vs_fp32": {
+    "bf16_text": {
+      "min": 0.99987,
+      "mean": 0.99997,
+      "n": 32
+    },
+    "bf16_image": {
+      "min": 0.99878,
+      "mean": 0.99967,
+      "n": 16
+    },
+    "triton_text": {
+      "min": 0.99997,
+      "mean": 0.99999,
+      "n": 32
+    },
+    "triton_image": {
+      "min": 0.99991,
+      "mean": 0.99997,
+      "n": 16
+    }
+  },
+  "retrieval": {
+    "fp32": {
+      "top1": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "accuracy": 1.0
+    },
+    "bf16": {
+      "top1": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "accuracy": 1.0
+    },
+    "triton": {
+      "top1": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "accuracy": 1.0
+    },
+    "triton_matches_fp32": true
+  },
+  "failures": [],
+  "passed": true
+}

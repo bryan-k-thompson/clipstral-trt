@@ -1,0 +1,15 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v110100] [b106] # trtexec --loadEngine=engines/text.plan --shapes=input_ids:1x32,attention_mask:1x32 --warmUp=500 --iterations=200 --duration=0 --percentile=50,95
+[12/04/2026-03:32:47] [I] === Performance summary ===
+[12/04/2026-03:32:47] [I] Throughput: 532.101 qps
+[12/04/2026-03:32:47] [I] Latency: min = 1.78082 ms, max = 2.26154 ms, mean = 1.87854 ms, median = 1.79419 ms, percentile(50%) = 1.79419 ms, percentile(95%) = 2.10284 ms
+[12/04/2026-03:32:47] [I] Enqueue Time: min = 0.00238037 ms, max = 0.0328369 ms, mean = 0.00877145 ms, median = 0.00823975 ms, percentile(50%) = 0.00823975 ms, percentile(95%) = 0.0198364 ms
+[12/04/2026-03:32:47] [I] H2D Latency: min = 0 ms, max = 0 ms, mean = 0 ms, median = 0 ms, percentile(50%) = 0 ms, percentile(95%) = 0 ms
+[12/04/2026-03:32:47] [I] GPU Compute Time: min = 1.78082 ms, max = 2.26154 ms, mean = 1.87854 ms, median = 1.79419 ms, percentile(50%) = 1.79419 ms, percentile(95%) = 2.10284 ms
+[12/04/2026-03:32:47] [I] D2H Latency: min = 0 ms, max = 0 ms, mean = 0 ms, median = 0 ms, percentile(50%) = 0 ms, percentile(95%) = 0 ms
+[12/04/2026-03:32:47] [I] Total Host Walltime: 0.377748 s
+[12/04/2026-03:32:47] [I] Total GPU Compute Time: 0.377587 s
+[12/04/2026-03:32:47] [I] Explanations of the performance metrics are printed in the verbose logs.
+[12/04/2026-03:32:47] [I] 
+[12/04/2026-03:32:47] [W] * GPU compute time is unstable, with coefficient of variance = 6.84522%.
+[12/04/2026-03:32:47] [W]   If not already in use, locking GPU clock frequency may improve the stability.
+&&&& PASSED TensorRT.trtexec [TensorRT v110100] [b106] # trtexec --loadEngine=engines/text.plan --shapes=input_ids:1x32,attention_mask:1x32 --warmUp=500 --iterations=200 --duration=0 --percentile=50,95

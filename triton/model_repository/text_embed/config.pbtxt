@@ -1,0 +1,17 @@
+name: "text_embed"
+platform: "ensemble"
+max_batch_size: 32
+input [ { name: "TEXT" data_type: TYPE_STRING dims: [ 1 ] } ]
+output [ { name: "EMBEDDING" data_type: TYPE_FP32 dims: [ 1024 ] } ]
+ensemble_scheduling {
+  step [
+    { model_name: "text_pre" model_version: -1
+      input_map { key: "TEXT" value: "TEXT" }
+      output_map { key: "input_ids" value: "ids" }
+      output_map { key: "attention_mask" value: "mask" } },
+    { model_name: "text_trt" model_version: -1
+      input_map { key: "input_ids" value: "ids" }
+      input_map { key: "attention_mask" value: "mask" }
+      output_map { key: "text_embeds" value: "EMBEDDING" } }
+  ]
+}

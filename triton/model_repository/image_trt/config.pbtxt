@@ -1,0 +1,7 @@
+name: "image_trt"
+platform: "tensorrt_plan"
+max_batch_size: 32
+input [ { name: "pixel_values" data_type: TYPE_FP32 dims: [ 3, 448, 448 ] } ]
+output [ { name: "image_embeds" data_type: TYPE_FP32 dims: [ 1024 ] } ]
+instance_group [ { kind: KIND_GPU count: 1 } ]
+dynamic_batching { max_queue_delay_microseconds: 1000 }

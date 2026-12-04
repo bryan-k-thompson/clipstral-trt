@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+models/
+engines/
+data/
+*.onnx
+*.onnx.data
+*.engine
+*.plan
+*.safetensors
+triton/model_repository/*_trt/1/
+triton/model_repository/text_pre/1/tokenizer.json

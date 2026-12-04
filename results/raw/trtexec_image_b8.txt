@@ -1,0 +1,13 @@
+&&&& RUNNING TensorRT.trtexec [TensorRT v110100] [b106] # trtexec --loadEngine=engines/image.plan --shapes=pixel_values:8x3x448x448 --warmUp=500 --iterations=200 --duration=0 --percentile=50,95
+[12/04/2026-03:33:08] [I] === Performance summary ===
+[12/04/2026-03:33:08] [I] Throughput: 20.7725 qps
+[12/04/2026-03:33:08] [I] Latency: min = 47.0527 ms, max = 50.7324 ms, mean = 48.1401 ms, median = 48.0127 ms, percentile(50%) = 48.0127 ms, percentile(95%) = 49.3442 ms
+[12/04/2026-03:33:08] [I] Enqueue Time: min = 0.0527344 ms, max = 0.192383 ms, mean = 0.0814252 ms, median = 0.0739746 ms, percentile(50%) = 0.0739746 ms, percentile(95%) = 0.126953 ms
+[12/04/2026-03:33:08] [I] H2D Latency: min = 0 ms, max = 0 ms, mean = 0 ms, median = 0 ms, percentile(50%) = 0 ms, percentile(95%) = 0 ms
+[12/04/2026-03:33:08] [I] GPU Compute Time: min = 47.0527 ms, max = 50.7324 ms, mean = 48.1401 ms, median = 48.0127 ms, percentile(50%) = 48.0127 ms, percentile(95%) = 49.3442 ms
+[12/04/2026-03:33:08] [I] D2H Latency: min = 0 ms, max = 0 ms, mean = 0 ms, median = 0 ms, percentile(50%) = 0 ms, percentile(95%) = 0 ms
+[12/04/2026-03:33:08] [I] Total Host Walltime: 9.67625 s
+[12/04/2026-03:33:08] [I] Total GPU Compute Time: 9.67615 s
+[12/04/2026-03:33:08] [I] Explanations of the performance metrics are printed in the verbose logs.
+[12/04/2026-03:33:08] [I] 
+&&&& PASSED TensorRT.trtexec [TensorRT v110100] [b106] # trtexec --loadEngine=engines/image.plan --shapes=pixel_values:8x3x448x448 --warmUp=500 --iterations=200 --duration=0 --percentile=50,95

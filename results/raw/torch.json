@@ -1,0 +1,108 @@
+{
+  "text": {
+    "encoder": [
+      {
+        "batch": 1,
+        "p50_ms": 7.084,
+        "p95_ms": 13.439,
+        "items_per_s": 119.5,
+        "n": 50,
+        "seq_len": 32
+      },
+      {
+        "batch": 8,
+        "p50_ms": 7.518,
+        "p95_ms": 15.189,
+        "items_per_s": 909.5,
+        "n": 50,
+        "seq_len": 32
+      },
+      {
+        "batch": 32,
+        "p50_ms": 13.918,
+        "p95_ms": 14.695,
+        "items_per_s": 2263.9,
+        "n": 50,
+        "seq_len": 32
+      }
+    ],
+    "e2e": [
+      {
+        "batch": 1,
+        "p50_ms": 8.315,
+        "p95_ms": 17.71,
+        "items_per_s": 100.6,
+        "n": 50
+      },
+      {
+        "batch": 8,
+        "p50_ms": 8.852,
+        "p95_ms": 17.302,
+        "items_per_s": 776.9,
+        "n": 50
+      },
+      {
+        "batch": 32,
+        "p50_ms": 11.494,
+        "p95_ms": 14.818,
+        "items_per_s": 2644.6,
+        "n": 50
+      }
+    ]
+  },
+  "image": {
+    "encoder": [
+      {
+        "batch": 1,
+        "p50_ms": 13.186,
+        "p95_ms": 21.226,
+        "items_per_s": 68.2,
+        "n": 50
+      },
+      {
+        "batch": 8,
+        "p50_ms": 87.86,
+        "p95_ms": 88.806,
+        "items_per_s": 90.9,
+        "n": 50
+      },
+      {
+        "batch": 32,
+        "p50_ms": 393.902,
+        "p95_ms": 397.28,
+        "items_per_s": 81.2,
+        "n": 50
+      }
+    ],
+    "e2e": [
+      {
+        "batch": 1,
+        "p50_ms": 22.75,
+        "p95_ms": 33.087,
+        "items_per_s": 42.0,
+        "n": 50
+      },
+      {
+        "batch": 8,
+        "p50_ms": 155.471,
+        "p95_ms": 164.241,
+        "items_per_s": 51.2,
+        "n": 50
+      },
+      {
+        "batch": 32,
+        "p50_ms": 640.349,
+        "p95_ms": 660.759,
+        "items_per_s": 49.8,
+        "n": 50
+      }
+    ]
+  },
+  "vram_mib": 4544,
+  "torch_peak_allocated_mib": 3435,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 5080"
+  }
+}

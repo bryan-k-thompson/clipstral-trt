@@ -1,0 +1,267 @@
+{
+  "rows": [
+    {
+      "modality": "text",
+      "path": "encoder",
+      "batch": 1,
+      "concurrency": 1,
+      "torch_p50_ms": 7.084,
+      "torch_p95_ms": 13.439,
+      "torch_items_per_s": 119.5,
+      "trt_p50_ms": 1.79419,
+      "trt_p95_ms": 2.10284,
+      "trt_items_per_s": 532.1,
+      "speedup_p50": 3.95
+    },
+    {
+      "modality": "text",
+      "path": "encoder",
+      "batch": 8,
+      "concurrency": 1,
+      "torch_p50_ms": 7.518,
+      "torch_p95_ms": 15.189,
+      "torch_items_per_s": 909.5,
+      "trt_p50_ms": 2.05829,
+      "trt_p95_ms": 2.31073,
+      "trt_items_per_s": 3808.1,
+      "speedup_p50": 3.65
+    },
+    {
+      "modality": "text",
+      "path": "encoder",
+      "batch": 32,
+      "concurrency": 1,
+      "torch_p50_ms": 13.918,
+      "torch_p95_ms": 14.695,
+      "torch_items_per_s": 2263.9,
+      "trt_p50_ms": 7.36139,
+      "trt_p95_ms": 7.9668,
+      "trt_items_per_s": 4276.6,
+      "speedup_p50": 1.89
+    },
+    {
+      "modality": "text",
+      "path": "e2e",
+      "batch": 1,
+      "concurrency": 1,
+      "torch_p50_ms": 8.315,
+      "torch_p95_ms": 17.71,
+      "torch_items_per_s": 100.6,
+      "trt_p50_ms": 4.596,
+      "trt_p95_ms": 5.287,
+      "trt_items_per_s": 209.3,
+      "speedup_p50": 1.81
+    },
+    {
+      "modality": "text",
+      "path": "e2e",
+      "batch": 8,
+      "concurrency": 1,
+      "torch_p50_ms": 8.852,
+      "torch_p95_ms": 17.302,
+      "torch_items_per_s": 776.9,
+      "trt_p50_ms": 5.261,
+      "trt_p95_ms": 5.636,
+      "trt_items_per_s": 1521.0,
+      "speedup_p50": 1.68
+    },
+    {
+      "modality": "text",
+      "path": "e2e",
+      "batch": 32,
+      "concurrency": 1,
+      "torch_p50_ms": 11.494,
+      "torch_p95_ms": 14.818,
+      "torch_items_per_s": 2644.6,
+      "trt_p50_ms": 6.622,
+      "trt_p95_ms": 7.162,
+      "trt_items_per_s": 4780.1,
+      "speedup_p50": 1.74
+    },
+    {
+      "modality": "text",
+      "path": "e2e",
+      "batch": 1,
+      "concurrency": 8,
+      "torch_p50_ms": null,
+      "torch_p95_ms": null,
+      "torch_items_per_s": null,
+      "trt_p50_ms": 5.469,
+      "trt_p95_ms": 13.084,
+      "trt_items_per_s": 1204.4,
+      "speedup_p50": null
+    },
+    {
+      "modality": "image",
+      "path": "encoder",
+      "batch": 1,
+      "concurrency": 1,
+      "torch_p50_ms": 13.186,
+      "torch_p95_ms": 21.226,
+      "torch_items_per_s": 68.2,
+      "trt_p50_ms": 7.31696,
+      "trt_p95_ms": 7.81494,
+      "trt_items_per_s": 136.9,
+      "speedup_p50": 1.8
+    },
+    {
+      "modality": "image",
+      "path": "encoder",
+      "batch": 8,
+      "concurrency": 1,
+      "torch_p50_ms": 87.86,
+      "torch_p95_ms": 88.806,
+      "torch_items_per_s": 90.9,
+      "trt_p50_ms": 48.0127,
+      "trt_p95_ms": 49.3442,
+      "trt_items_per_s": 166.2,
+      "speedup_p50": 1.83
+    },
+    {
+      "modality": "image",
+      "path": "encoder",
+      "batch": 32,
+      "concurrency": 1,
+      "torch_p50_ms": 393.902,
+      "torch_p95_ms": 397.28,
+      "torch_items_per_s": 81.2,
+      "trt_p50_ms": 208.154,
+      "trt_p95_ms": 210.434,
+      "trt_items_per_s": 153.5,
+      "speedup_p50": 1.89
+    },
+    {
+      "modality": "image",
+      "path": "e2e",
+      "batch": 1,
+      "concurrency": 1,
+      "torch_p50_ms": 22.75,
+      "torch_p95_ms": 33.087,
+      "torch_items_per_s": 42.0,
+      "trt_p50_ms": 19.989,
+      "trt_p95_ms": 22.605,
+      "trt_items_per_s": 48.9,
+      "speedup_p50": 1.14
+    },
+    {
+      "modality": "image",
+      "path": "e2e",
+      "batch": 8,
+      "concurrency": 1,
+      "torch_p50_ms": 155.471,
+      "torch_p95_ms": 164.241,
+      "torch_items_per_s": 51.2,
+      "trt_p50_ms": 112.018,
+      "trt_p95_ms": 119.806,
+      "trt_items_per_s": 71.1,
+      "speedup_p50": 1.39
+    },
+    {
+      "modality": "image",
+      "path": "e2e",
+      "batch": 32,
+      "concurrency": 1,
+      "torch_p50_ms": 640.349,
+      "torch_p95_ms": 660.759,
+      "torch_items_per_s": 49.8,
+      "trt_p50_ms": 542.745,
+      "trt_p95_ms": 581.832,
+      "trt_items_per_s": 58.7,
+      "speedup_p50": 1.18
+    },
+    {
+      "modality": "image",
+      "path": "e2e",
+      "batch": 1,
+      "concurrency": 8,
+      "torch_p50_ms": null,
+      "torch_p95_ms": null,
+      "torch_items_per_s": null,
+      "trt_p50_ms": 59.102,
+      "trt_p95_ms": 67.259,
+      "trt_items_per_s": 142.9,
+      "speedup_p50": null
+    }
+  ],
+  "vram_mib": {
+    "torch_bf16": 4544,
+    "triton_trt_fp16": 4069
+  },
+  "parity": {
+    "thresholds": {
+      "min_cos": 0.99,
+      "mean_cos": 0.995
+    },
+    "cosine_vs_fp32": {
+      "bf16_text": {
+        "min": 0.99987,
+        "mean": 0.99997,
+        "n": 32
+      },
+      "bf16_image": {
+        "min": 0.99878,
+        "mean": 0.99967,
+        "n": 16
+      },
+      "triton_text": {
+        "min": 0.99997,
+        "mean": 0.99999,
+        "n": 32
+      },
+      "triton_image": {
+        "min": 0.99991,
+        "mean": 0.99997,
+        "n": 16
+      }
+    },
+    "retrieval": {
+      "fp32": {
+        "top1": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "accuracy": 1.0
+      },
+      "bf16": {
+        "top1": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "accuracy": 1.0
+      },
+      "triton": {
+        "top1": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "accuracy": 1.0
+      },
+      "triton_matches_fp32": true
+    },
+    "failures": [],
+    "passed": true
+  },
+  "notes": {
+    "encoder": "Both GPU-resident, no host copies (trtexec H2D/D2H 0 ms); text at sequence length 32 on both.",
+    "e2e": "Raw text or JPEG bytes in, embeddings on the host out. Triton over gRPC on localhost.",
+    "vram": "nvidia-smi peak above the idle level before start (WSL shows no per-process memory)."
+  }
+}
