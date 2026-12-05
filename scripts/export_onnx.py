@@ -1,6 +1,6 @@
 """Export the text and image encoders to FP16 ONNX graphs for TensorRT.
 
-ONNX has no complex dtype, so the model's complex RoPE (torch.polar / view_as_complex) is
+TensorRT has no complex dtype, so the model's complex RoPE (torch.polar / view_as_complex) is
 swapped for the same rotation written with real cos/sin. The script checks that the swap
 leaves the PyTorch embeddings unchanged before it exports.
 """

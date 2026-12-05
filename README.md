@@ -17,8 +17,8 @@ text_embed  (ensemble)  TEXT bytes  -> text_pre  (Python: tokenizer, BOS/EOS, ri
 image_embed (ensemble)  IMAGE bytes -> image_pre (Python: decode, 448x448 squash, normalise)  -> image_trt (FP16 engine) -> EMBEDDING
 ```
 
-- `scripts/export_onnx.py` exports both encoders to ONNX. ONNX has no complex type, so the model's complex
-  rotary embeddings are rewritten with real cos/sin, and the fused RMSNorm op is written out explicitly.
+- `scripts/export_onnx.py` exports both encoders to ONNX. TensorRT has no complex type, so the model's
+  complex rotary embeddings are rewritten with real cos/sin, and the fused RMSNorm op is written out explicitly.
   The script checks that the rewrite leaves the PyTorch embeddings unchanged (min cosine 1.000000 text,
   0.999945 image) before it exports.
 - `scripts/build_engines.sh` builds the engines with `trtexec` in the TensorRT 26.07 container (dynamic
