@@ -1,0 +1,61 @@
+{
+  "arm": "native",
+  "kind": "image",
+  "model": "image_trt",
+  "ensemble": "image_embed",
+  "rate": 160.0,
+  "trace_hash": "0c92ca5da7fb0f1de68fa81e5930dc3c294dd9754b6ced18018bd809cda0d9e4",
+  "seed": "clipstral-cycle2:pair1:image",
+  "settled_s": 3.0,
+  "warmup_verdict": "miss",
+  "vram_peak_mib": 7415,
+  "stats": {
+    "scheduled": 9742,
+    "completed": 4387,
+    "errors": 0,
+    "timeouts": 5355,
+    "elapsed_s": 69.872,
+    "drain_s": 9.872,
+    "embeddings_per_s": 62.79,
+    "p95_ms": 39293.592,
+    "p95_ms_by_bucket": {
+      "jpeg": 39293.592
+    },
+    "counts_by_bucket": {
+      "jpeg": 4387
+    },
+    "lag_p99_ms": 1.091,
+    "lag_max_ms": 53.663,
+    "target_p95_ms": 75.0,
+    "verdict": "miss",
+    "batch_counts": {
+      "1": 38,
+      "2": 16,
+      "3": 25,
+      "4": 16,
+      "5": 15,
+      "6": 12,
+      "7": 9,
+      "8": 9,
+      "9": 8,
+      "10": 5,
+      "11": 3,
+      "12": 2,
+      "13": 3,
+      "14": 2,
+      "15": 2,
+      "16": 2,
+      "17": 1,
+      "19": 2,
+      "20": 1,
+      "22": 2,
+      "24": 1,
+      "28": 2,
+      "30": 1,
+      "31": 1,
+      "32": 105
+    },
+    "batch_reconciled": false,
+    "note": "batch statistics do not reconcile with completed embeddings"
+  }
+}

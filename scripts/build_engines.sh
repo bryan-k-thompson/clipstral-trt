@@ -13,6 +13,10 @@ for f in models/onnx/text.onnx models/onnx/image.onnx; do
   [[ -f "$ROOT/$f" ]] || { echo "ERROR: $f missing; run 'make export' first" >&2; exit 1; }
 done
 mkdir -p "$ROOT/engines" "$ROOT/results/raw" "$ROOT/$REPO/text_trt/1" "$ROOT/$REPO/image_trt/1"
+# Hash the ONNX graphs before trtexec reads them; the record below fails if they changed during the build.
+ONNX_BEFORE=$(mktemp)
+trap 'rm -f "$ONNX_BEFORE"' EXIT
+python3 "$ROOT/scripts/provenance.py" snapshot "$ONNX_BEFORE"
 
 trt() {
   docker run --rm --gpus all -v "$ROOT:/w" -w /w "$TRT_IMAGE" trtexec "$@"
@@ -37,6 +41,9 @@ trt --onnx=models/onnx/image.onnx --saveEngine=engines/image.plan \
 cp "$ROOT/engines/text.plan" "$ROOT/$REPO/text_trt/1/model.plan"
 cp "$ROOT/engines/image.plan" "$ROOT/$REPO/image_trt/1/model.plan"
 echo "== engines copied into $REPO"
+# Record the ONNX graphs, their sidecars and both plans, so a server can prove it loads the same graph.
+python3 "$ROOT/scripts/provenance.py" record "$(docker image inspect --format '{{index .RepoDigests 0}}' "$TRT_IMAGE")" \
+  --onnx "$ONNX_BEFORE"
 
 for b in 1 8 32; do
   echo "== time text batch $b (seq $TEXT_LEN)"

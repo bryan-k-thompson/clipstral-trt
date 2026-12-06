@@ -114,6 +114,129 @@ follow `TRITON_GRPC_PORT`, or `TRITON_GRPC_URL` for another host.
 | model revision | `bfdaf7bd6fd65a1c3c5cbb3cecf884ce153751ff` |
 | sample images | 16 photos from `mistralai/mistral-multimodal-embed` at `efb6abb` (Apache-2.0) |
 
+## Native TensorRT vs ONNX Runtime CUDA (cycle 2)
+
+The same Triton server, ensembles, preprocessors and gRPC interface, with the encoder swapped: the native
+TensorRT FP16 engines (`text_trt`, `image_trt`) against the same exported graphs run by the ONNX Runtime CUDA
+execution provider (`text_ort`, `image_ort`). ORT TensorRT EP and compiled PyTorch are not part of this comparison.
+
+**Feasibility.** Before any timing, the ORT encoders had to fit on the GPU, match the fp32 reference, and
+run their compute on the GPU. All three held (`results/cycle2/feasibility/`): peak device memory 7,102 MiB,
+parity passed, and every CPU-assigned node in the serving log is shape or control work (Slice, Concat,
+Gather and similar), none of it encoder compute.
+
+**Method.** Open-loop Poisson replay of batch-one requests through the ensembles, so a slow server cannot slow
+the arrivals down. Text is an even mix of 16-, 64- and 128-token inputs; images are JPEGs. Both backends in a
+pair replay the same seeded trace; its hash covers the order, ids and offsets of the requests, and the payloads come
+from the pinned asset set. Each rate runs a 15 s warm-up and a 60 s measured window. A rate passes
+when every request completes without error, the queue drains within 1 s, and p95 latency stays under the
+target: 20 ms for text, 75 ms for images. Throughput is completions divided by elapsed time including the drain,
+at the highest passing rate. One backend is loaded at a time, in three pairs ordered native-ORT, ORT-native,
+native-ORT. Rates start at 30 text/s or 10 images/s, double until a miss, then bisect. An arm with no pass gets
+a downward probe (half the lowest rate run, down to an eighth of the start). A miss below an arm's lowest pass is ignored.
+
+Three refinements were added while running and are not in the original plan:
+
+- **Settle.** Before each rate the server must execute nothing for 3 s. An earlier run let a rate inherit the
+  backlog of the overloaded rate before it and recorded a false miss, so all native data from that run was set
+  aside and rerun (`make cycle2-bench` resumes from what is saved).
+- **Overload cap.** Sending stops once unanswered arrivals exceed three seconds' worth (at least 30); the rate is a miss.
+  At 160 images/s the Triton Python backend crashed (signal 11 in `libtriton_python.so`, after "failed to
+  allocate pinned system memory") under a deep backlog. Pair 3 ran with both changes. Pair 1 native ran with settle only and
+  pair 2 native with both, and the cap changes only how an overloaded window ends (a miss either way). The ORT sessions of
+  pairs 1 and 2 ran before settle existed but never overloaded (no timeouts, drain at most 0.07 s), so they are unaffected.
+- **Contamination check.** Device memory, utilization, compute processes and other containers are recorded
+  before and after every session. A session is rerun, never averaged in, if device memory moved by more than 300 MiB
+  or anything else touched the GPU. Two ORT sessions in pair 3 were rerun for this (memory fell by 485 and
+  636 MiB with no other GPU process added); the third attempt was clean.
+
+**Results** (highest passing rate; throughput in embeddings per second, p95 in ms)
+
+| pair | kind | native rate | native /s | native p95 | ORT rate | ORT /s | ORT p95 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | text | 255 | 257.7 | 19.6 | none | | |
+| 2 | text | 187.5 | 189.2 | 19.3 | none | | |
+| 3 | text | 195 | 196.8 | 19.8 | none | | |
+| 1 | image | 82.5 | 82.8 | 72.2 | 33.8 | 34.2 | 74.4 |
+| 2 | image | 105 | 103.4 | 74.1 | 33.8 | 32.5 | 66.5 |
+| 3 | image | 100 | 97.4 | 64.5 | 28.8 | 28.8 | 68.5 |
+
+Native ceilings differ between sessions: **text 187-255/s, image 82-105/s**. The cause of that spread is not
+identified, so the figures are reported as ranges and not averaged. Neither verdict depends on it.
+
+**Claim 1: native sustains at least 1.20x ORT text throughput at p95 under 20 ms. Holds under the preregistered rule, as an unbounded ratio.**
+ORT passed no text rate in any pair, at the rates the sweep ran (3.75-30/s); rates between those points and above 30/s were not run at 20 ms. Its p95 at the lowest rates run:
+
+| pair | 3.75/s | 7.5/s | 15/s | 30/s |
+|---:|---:|---:|---:|---:|
+| 1 | 48.9 | 38.3 | 20.9 | 21.2 |
+| 2 | 54.1 | 41.6 | 21.8 | 22.5 |
+| 3 | 55.5 | 37.7 | 27.2 | 27.5 |
+
+ORT missed 20 ms by 1-7.5 ms at 15 and 30/s and was slower still at lower rates (p95 falls as the rate rises, so
+the lowest rates are not a better operating point). No ratio can be computed, because ORT has no passing
+throughput to divide by. It does not show ORT is far from 20 ms at its best rate: only that no rate run reached it.
+
+The preregistered sweeps cannot give a comparison at a p95 limit of 30 or 50 ms: ORT text was run only up to
+30/s, and native pairs 2 and 3 stop at 240/s. A separate exploratory run covers it (below). It does not change
+the verdict above.
+
+**Claim 2: on JPEGs at p95 under 75 ms, ORT reaches at least 90% of native throughput. Falsified.**
+ORT/native was 0.413, 0.315 and 0.295 (median 0.315, range 0.295-0.413). Even against the lowest native ceiling
+(82.5/s) ORT reached 41%.
+
+**Which to serve.** Native TensorRT for both. For text at a 20 ms p95 target ORT met no rate. For images it
+carries about a third of the native rate at the same latency target.
+
+**Limits of this comparison.** Three pairs on one machine. The native run that settled and capped overload
+differs from an earlier discarded run (text 277-315/s, image 110/s) that had neither; that run's ceilings are
+higher and its cause is also unidentified. The 128-token bucket of the best native text rate in pairs 1 and 3 was
+20.3 ms p95 while the overall p95 passed; the target applies to the whole mix. The desktop and other containers
+share the GPU (about 3.3 GB in use before any server starts), which is why the contamination check exists.
+The check compares the GPU's processes at the start and end of a session, so a transient process that starts and
+exits inside a session would not be seen. The published sweeps paused a fixed 2 s between the warm-up and the measured window; the harness now waits
+for the server to be idle there instead, and the published sweeps were not repeated with that change.
+A spot check of this repository on the same machine, run with the current harness, repeated ORT's 20 images/s
+point five times and passed each time (p95 58-66 ms; the three published pairs measured 53.1, 55.0 and 59.4 ms).
+One earlier single run at that rate missed 75 ms (p95 79.4 ms) and was not reproduced; its cause is unknown.
+Neither result is part of the sweeps or the verdicts.
+
+**Exploratory diagnostic: text at 30 and 50 ms.** Run after the sweeps, one session per arm, at fixed rates
+on pair 1's text traces (`uv run --frozen python3 scripts/cycle2_bench.py --diagnostic`; files in
+`results/cycle2/diagnostics/`). It was not preregistered, is a single run per backend, and supports no verdict.
+Both sessions were clean (device memory 2,291 MiB before and after, no other GPU process).
+
+| backend | rate /s | completed /s | p95 ms | note |
+|---|---:|---:|---:|---|
+| ORT | 45 | 44.9 | 29.9 | |
+| ORT | 60 | 60.0 | 31.0 | |
+| ORT | 90 | 89.9 | 39.4 | |
+| ORT | 120 | 121.0 | 54.7 | client-limited |
+| ORT | 180 | 175.1 | 1,247 | client-limited, saturated |
+| ORT | 240 | 178.9 | 3,795 | overloaded; 11,676 of 14,409 arrivals never sent (overload cap) |
+| native | 270 | 270.7 | 24.9 | client-limited |
+| native | 300 | 300.1 | 26.6 | client-limited |
+| native | 360 | 363.5 | 45.5 | client-limited |
+| native | 420 | 420.8 | 154.3 | client-limited |
+
+"Client-limited" means the load generator's own scheduling lag exceeded 5 ms at p99, so those latencies include
+some client delay. A pass is then conservative; a miss is ambiguous unless the p95 is far above the lag. The
+pair 1 sweep points at 360/s and 480/s were client-limited too (lag p99 7.4 and 8.4 ms) and measured 38.0 and
+2,114 ms, so the sweeps and this run agree that 360/s misses 30 ms.
+
+| p95 limit | ORT best passing rate (first failing) | native best passing rate (first failing) | native / ORT |
+|---|---:|---:|---:|
+| 30 ms | 44.9/s (60) | 300.1/s (360) | 6.7x; between 5.0x and 8.0x |
+| 50 ms | 89.9/s (120, ambiguous; 180 is a clear miss) | 363.5/s (420) | 4.0x; between 2.0x and 4.7x |
+
+ORT's ceiling is bracketed at 30 ms by 60/s. At 50 ms the 120/s miss is ambiguous (p95 54.7 ms, p99 client lag 5.4 ms, maximum 18.1 ms), so the bracket is taken at 180/s, which is saturated; the native ceilings are bracketed to one rate step. Neither range is a measured confidence interval. Native text is several times faster than ORT at these looser
+limits as well, which agrees with the 20 ms result, but the ratio is not preregistered and rests on one run per backend.
+In the 240/s ORT window the recorded drain is negative, an artefact of the unsent arrivals; the rate is a miss either way.
+
+Reproduce with `make cycle2-bench` (hours; needs an otherwise idle GPU; resumable) and regenerate the summary with
+`make cycle2-report`, which writes `results/cycle2/summary.csv` and `summary.json`. Raw rate files, traces and
+session records are under `results/cycle2/sweeps/`. `make cycle2-spike` collects the feasibility evidence.
+
 ## Limits
 
 - Images are squashed to a fixed 448x448, which distorts the aspect ratio. The model card's default keeps

@@ -1,0 +1,43 @@
+{
+  "arm": "ort",
+  "kind": "text",
+  "model": "text_ort",
+  "ensemble": "text_embed",
+  "rate": 30.0,
+  "trace_hash": "303453fcb3cbd319539643026db1b461d179a291b506c42f9a13a04c41ee436f",
+  "seed": "clipstral-cycle2:pair3:text",
+  "settled_s": 3.0,
+  "warmup_verdict": "miss",
+  "vram_peak_mib": 7049,
+  "stats": {
+    "scheduled": 1848,
+    "completed": 1848,
+    "errors": 0,
+    "timeouts": 0,
+    "skipped": 0,
+    "elapsed_s": 59.952,
+    "drain_s": 0.01,
+    "embeddings_per_s": 30.82,
+    "p95_ms": 26.684,
+    "p95_ms_by_bucket": {
+      "16": 26.694,
+      "64": 25.871,
+      "128": 27.388
+    },
+    "counts_by_bucket": {
+      "16": 616,
+      "128": 616,
+      "64": 616
+    },
+    "lag_p99_ms": 0.326,
+    "lag_max_ms": 13.566,
+    "target_p95_ms": 20.0,
+    "verdict": "miss",
+    "batch_counts": {
+      "1": 1775,
+      "2": 35,
+      "3": 1
+    },
+    "batch_reconciled": true
+  }
+}

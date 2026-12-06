@@ -29,6 +29,37 @@ def _infer(client, model: str, name: str, items: list) -> np.ndarray:
     return res.as_numpy("EMBEDDING")
 
 
+def infer_async(client, model: str, name: str, item, on_done) -> None:
+    """Send one raw item without waiting; on_done(None) on success, on_done(error) on failure.
+
+    Returns as soon as the request is queued on the gRPC channel. The reply is converted to a host numpy
+    array before on_done runs, so completion time includes the device-to-host copy and deserialisation.
+    """
+    arr = np.array([item], dtype=np.object_).reshape(-1, 1)
+    inp = grpcclient.InferInput(name, list(arr.shape), "BYTES")
+    inp.set_data_from_numpy(arr)
+
+    def callback(result, error):
+        if error is not None:
+            on_done(error)
+            return
+        try:
+            embedding = result.as_numpy("EMBEDDING")
+            if embedding is None or not np.isfinite(embedding).all():
+                raise ValueError("missing or non-finite embedding")
+        except Exception as exc:  # noqa: BLE001 - reported as a request error
+            on_done(exc)
+            return
+        on_done(None)
+
+    client.async_infer(model, [inp], callback, outputs=[grpcclient.InferRequestedOutput("EMBEDDING")])
+
+
+def batch_stats(client, model: str) -> dict:
+    """Triton's inference statistics for one model as JSON (the per-batch-size execution counts)."""
+    return client.get_inference_statistics(model_name=model, as_json=True)
+
+
 def embed_texts(client, texts: list[str]) -> np.ndarray:
     return _infer(client, "text_embed", "TEXT", [t.encode("utf-8") for t in texts])
 

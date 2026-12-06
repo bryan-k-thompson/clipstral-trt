@@ -1,0 +1,12 @@
+{
+  "gpu_fit": "passed",
+  "parity": "passed",
+  "placement": "passed",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "driver": "610.88",
+  "device_total_mib": 16303,
+  "idle_mib": 3440,
+  "parity_exit_code": 0,
+  "logs_exit_code": 0,
+  "peak_mib": 7102
+}

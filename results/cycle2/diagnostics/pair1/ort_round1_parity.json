@@ -1,0 +1,44 @@
+{
+  "thresholds": {
+    "min_cos": 0.99,
+    "mean_cos": 0.995
+  },
+  "cosine_vs_fp32": {
+    "triton_text": {
+      "min": 0.9999945163726807,
+      "mean": 0.9999982714653015,
+      "n": 11
+    },
+    "triton_image": {
+      "min": 0.9998971819877625,
+      "mean": 0.9999488592147827,
+      "n": 16
+    }
+  },
+  "retrieval": {
+    "reference_top1": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "triton_top1": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "triton_matches_fp32": true
+  },
+  "finite": true,
+  "failures": [],
+  "passed": true
+}

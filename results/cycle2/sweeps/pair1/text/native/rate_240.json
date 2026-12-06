@@ -1,0 +1,45 @@
+{
+  "arm": "native",
+  "kind": "text",
+  "model": "text_trt",
+  "ensemble": "text_embed",
+  "rate": 240.0,
+  "trace_hash": "9a18440cb9c8a527f4ea9735391b027eae39cc7de35626c9042ac90120ec97d6",
+  "seed": "clipstral-cycle2:pair1:text",
+  "settled_s": 3.0,
+  "warmup_verdict": "pass",
+  "vram_peak_mib": 7430,
+  "stats": {
+    "scheduled": 14409,
+    "completed": 14409,
+    "errors": 0,
+    "timeouts": 0,
+    "elapsed_s": 59.987,
+    "drain_s": 0.011,
+    "embeddings_per_s": 240.2,
+    "p95_ms": 18.585,
+    "p95_ms_by_bucket": {
+      "16": 18.35,
+      "64": 18.694,
+      "128": 18.657
+    },
+    "counts_by_bucket": {
+      "128": 4803,
+      "64": 4803,
+      "16": 4803
+    },
+    "lag_p99_ms": 1.55,
+    "lag_max_ms": 13.974,
+    "target_p95_ms": 20.0,
+    "verdict": "pass",
+    "batch_counts": {
+      "1": 10566,
+      "2": 1525,
+      "3": 217,
+      "4": 25,
+      "5": 7,
+      "7": 1
+    },
+    "batch_reconciled": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "pair": 1,
+  "arm": "native",
+  "round": 1,
+  "attempt": 1,
+  "device_idle_mib": 2291,
+  "gpu_start": {
+    "used_mib": 2291,
+    "util_pct": 1,
+    "compute_apps": [],
+    "other_containers": {
+      "count": 21,
+      "digest": "4d313fadadd3"
+    }
+  },
+  "provenance": {
+    "onnx": {
+      "text.onnx": "f63343800df04d6d60e41b3af83ee3f51f30a3d2f5b863df9cb23ed9a5b38d49",
+      "text.onnx.data": "fa7f27e7f380acd264345a350eb103b92680040ac3a09cd2ac4b567fa25a8c07",
+      "image.onnx": "858e43a7de80b4fb74e91ad3cdbc1a9f032c7f3cde13fbabc3c9322051aa27ce",
+      "image.onnx.data": "a5efd6c02d470c168e38f08b6ba004c56054896783264d0003085a17c8736da7"
+    },
+    "plans": {
+      "text.plan": "35e1646fb23c965609addbf7a980107dc571640c372ca3ce1d4c7a921aba091b",
+      "image.plan": "3e4c34c42ca976242d6ee3ea016267c44d7b8aba857cf63ae2fb2d13c8fcd2a8"
+    }
+  },
+  "parity_exit_code": 0,
+  "device_peak_mib": 6344,
+  "gpu_end": {
+    "used_mib": 2291,
+    "util_pct": 1,
+    "compute_apps": [],
+    "other_containers": {
+      "count": 21,
+      "digest": "4d313fadadd3"
+    }
+  },
+  "contamination": []
+}

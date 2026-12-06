@@ -4,7 +4,7 @@ SHELL := /bin/bash
 PY := uv run --frozen python3
 STOP := docker rm -f "$${TRITON_NAME:-clipstral-triton}" >/dev/null 2>&1 || true  # serve.sh's container name
 
-.PHONY: all setup assets export engines bench-torch serve parity bench-triton report query clip stop test
+.PHONY: all setup assets export engines bench-torch serve parity bench-triton report query clip stop test cycle2-spike cycle2-bench cycle2-report
 
 all: setup assets export engines stop bench-torch  ## the Triton steps run here so Triton stops even if one fails
 	trap '$(STOP)' EXIT; scripts/serve.sh; $(PY) scripts/parity.py; $(PY) scripts/bench_triton.py; $(PY) scripts/report.py
@@ -32,6 +32,15 @@ parity:           ## Triton and PyTorch bf16 vs PyTorch fp32; must pass before a
 
 bench-triton:
 	$(PY) scripts/bench_triton.py
+
+cycle2-spike:       ## collect ORT CUDA feasibility evidence for manual placement review
+	$(PY) scripts/spike_cycle2.py
+
+cycle2-bench:       ## three paired native/ORT replay sweeps (GPU, hours); the script stops Triton on every exit
+	trap '$(STOP)' EXIT; $(PY) scripts/cycle2_bench.py
+
+cycle2-report:      ## regenerate results/cycle2/summary.csv and summary.json from the saved sweeps (CPU)
+	$(PY) scripts/report_cycle2.py
 
 report:           ## results.json, results.csv, env.json, chart.png
 	$(PY) scripts/report.py

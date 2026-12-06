@@ -1,0 +1,38 @@
+{
+  "arm": "native",
+  "kind": "image",
+  "model": "image_trt",
+  "ensemble": "image_embed",
+  "rate": 20.0,
+  "trace_hash": "b420225675a7158aa5feae6ec11ba5e55c0e5b2155551ae0bb6ac54c5dc212cc",
+  "seed": "clipstral-cycle2:pair2:image",
+  "settled_s": 3.0,
+  "warmup_verdict": "pass",
+  "vram_peak_mib": 7401,
+  "stats": {
+    "scheduled": 1234,
+    "completed": 1234,
+    "errors": 0,
+    "timeouts": 0,
+    "skipped": 0,
+    "elapsed_s": 59.988,
+    "drain_s": 0.024,
+    "embeddings_per_s": 20.57,
+    "p95_ms": 30.358,
+    "p95_ms_by_bucket": {
+      "jpeg": 30.358
+    },
+    "counts_by_bucket": {
+      "jpeg": 1234
+    },
+    "lag_p99_ms": 0.493,
+    "lag_max_ms": 12.611,
+    "target_p95_ms": 75.0,
+    "verdict": "pass",
+    "batch_counts": {
+      "1": 1172,
+      "2": 31
+    },
+    "batch_reconciled": true
+  }
+}

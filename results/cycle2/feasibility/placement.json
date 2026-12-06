@@ -1,0 +1,45 @@
+{
+  "image": {
+    "shape_work": 125,
+    "control_work": 0,
+    "ort_generated_shape_gathers": 25,
+    "unexplained": [],
+    "cpu_nodes": 150,
+    "cuda_nodes": 1880,
+    "cpu_ops": {
+      "Slice": 72,
+      "Concat": 49,
+      "Gather": 27,
+      "Add": 2
+    },
+    "cuda_heavy_ops": {
+      "Conv": 1,
+      "MatMul": 192,
+      "Softmax": 24,
+      "Gemm": 1,
+      "FusedMatMul": 25
+    }
+  },
+  "text": {
+    "shape_work": 78,
+    "control_work": 1,
+    "ort_generated_shape_gathers": 14,
+    "unexplained": [],
+    "cpu_nodes": 93,
+    "cuda_nodes": 1154,
+    "cpu_ops": {
+      "Squeeze": 2,
+      "Cast": 1,
+      "Concat": 33,
+      "Slice": 42,
+      "ArgMax": 1,
+      "Gather": 14
+    },
+    "cuda_heavy_ops": {
+      "MatMul": 112,
+      "Softmax": 14,
+      "Gemm": 1,
+      "FusedMatMul": 14
+    }
+  }
+}

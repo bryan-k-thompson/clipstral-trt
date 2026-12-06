@@ -1,0 +1,22 @@
+2026-12-06 08:49:56.837870473 [V:onnxruntime:, session_state.cc:1347 VerifyEachNodeIsAssignedToAnEp] Node placements
+2026-12-06 08:49:56.837891125 [V:onnxruntime:, session_state.cc:1353 VerifyEachNodeIsAssignedToAnEp]  Node(s) placed on [CPUExecutionProvider]. Number of nodes: 150
+2026-12-06 08:49:56.837894018 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Slice (node_Slice_179)
+2026-12-06 08:49:56.837895417 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Slice (node_Slice_181)
+2026-12-06 08:49:56.837896606 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Slice (node_Slice_183)
+2026-12-06 08:49:56.837897745 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Concat (node_Concat_185)
+2026-12-06 08:49:56.838071253 [V:onnxruntime:, session_state.cc:1353 VerifyEachNodeIsAssignedToAnEp]  Node(s) placed on [CUDAExecutionProvider]. Number of nodes: 1880
+2026-12-06 08:49:56.838072492 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Shape (node_Shape_0)
+2026-12-06 08:49:56.838073678 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Cast (node__to_copy)
+2026-12-06 08:49:56.838074816 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Conv (node_Conv_3379)
+2026-12-06 08:49:56.838075976 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Reshape (node_Reshape_3382)
+2026-12-06 08:49:57.291496032 [V:onnxruntime:, session_state.cc:1347 VerifyEachNodeIsAssignedToAnEp] Node placements
+2026-12-06 08:49:57.291519670 [V:onnxruntime:, session_state.cc:1353 VerifyEachNodeIsAssignedToAnEp]  Node(s) placed on [CPUExecutionProvider]. Number of nodes: 93
+2026-12-06 08:49:57.291522481 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Squeeze (node_sym_size_int_10)
+2026-12-06 08:49:57.291523765 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Squeeze (node_sym_size_int_11)
+2026-12-06 08:49:57.291524924 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Cast (node_Cast_5)
+2026-12-06 08:49:57.291526035 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Concat (node_Concat_30)
+2026-12-06 08:49:57.291631228 [V:onnxruntime:, session_state.cc:1353 VerifyEachNodeIsAssignedToAnEp]  Node(s) placed on [CUDAExecutionProvider]. Number of nodes: 1154
+2026-12-06 08:49:57.291632610 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Shape (node_Shape_2)
+2026-12-06 08:49:57.291633667 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Shape (node_Shape_3)
+2026-12-06 08:49:57.291634766 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Cast (node__to_copy)
+2026-12-06 08:49:57.291635876 [V:onnxruntime:, session_state.cc:1355 VerifyEachNodeIsAssignedToAnEp]   Gather (node_embedding)

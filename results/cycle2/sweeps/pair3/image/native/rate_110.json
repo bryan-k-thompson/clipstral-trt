@@ -1,0 +1,52 @@
+{
+  "arm": "native",
+  "kind": "image",
+  "model": "image_trt",
+  "ensemble": "image_embed",
+  "rate": 110.0,
+  "trace_hash": "10995d66c86baf7a931ef8d0a4c6ac032f28c31afd0f4381c5b46a6e8f7786e5",
+  "seed": "clipstral-cycle2:pair3:image",
+  "settled_s": 3.0,
+  "warmup_verdict": "miss",
+  "vram_peak_mib": 7400,
+  "stats": {
+    "scheduled": 6552,
+    "completed": 6552,
+    "errors": 0,
+    "timeouts": 0,
+    "skipped": 0,
+    "elapsed_s": 60.044,
+    "drain_s": 0.044,
+    "embeddings_per_s": 109.12,
+    "p95_ms": 93.123,
+    "p95_ms_by_bucket": {
+      "jpeg": 93.123
+    },
+    "counts_by_bucket": {
+      "jpeg": 6552
+    },
+    "lag_p99_ms": 2.065,
+    "lag_max_ms": 39.546,
+    "target_p95_ms": 75.0,
+    "verdict": "miss",
+    "batch_counts": {
+      "1": 2821,
+      "2": 843,
+      "3": 303,
+      "4": 124,
+      "5": 51,
+      "6": 22,
+      "7": 8,
+      "8": 8,
+      "9": 1,
+      "10": 3,
+      "11": 1,
+      "12": 1,
+      "15": 1,
+      "16": 1,
+      "19": 1,
+      "21": 1
+    },
+    "batch_reconciled": true
+  }
+}

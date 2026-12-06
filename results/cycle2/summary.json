@@ -1,0 +1,830 @@
+{
+  "pairs": [
+    1,
+    2,
+    3
+  ],
+  "rows": [
+    {
+      "pair": 1,
+      "kind": "text",
+      "arm": "native",
+      "best_passing_rate": 255.0,
+      "first_failing_rate": 262.5,
+      "limit": false,
+      "bounded": false,
+      "rates_run": [
+        30.0,
+        60.0,
+        120.0,
+        240.0,
+        255.0,
+        262.5,
+        270.0,
+        300.0,
+        360.0,
+        480.0
+      ],
+      "failed_points": [
+        262.5,
+        270.0,
+        300.0,
+        360.0,
+        480.0
+      ],
+      "embeddings_per_s": 257.68,
+      "p95_ms": 19.568,
+      "p95_ms_by_bucket": {
+        "16": 19.288,
+        "64": 19.114,
+        "128": 20.258
+      },
+      "lag_p99_ms": 4.554,
+      "mean_batch": 1.19,
+      "vram_peak_mib": 7415
+    },
+    {
+      "pair": 1,
+      "kind": "text",
+      "arm": "ort",
+      "best_passing_rate": null,
+      "first_failing_rate": 3.75,
+      "limit": false,
+      "bounded": true,
+      "rates_run": [
+        3.75,
+        7.5,
+        15.0,
+        30.0
+      ],
+      "failed_points": [
+        3.75,
+        7.5,
+        15.0,
+        30.0
+      ],
+      "embeddings_per_s": null,
+      "p95_ms": null,
+      "p95_ms_by_bucket": null,
+      "lag_p99_ms": null,
+      "mean_batch": null,
+      "vram_peak_mib": null
+    },
+    {
+      "pair": 1,
+      "kind": "image",
+      "arm": "native",
+      "best_passing_rate": 82.5,
+      "first_failing_rate": 85.0,
+      "limit": false,
+      "bounded": false,
+      "rates_run": [
+        10.0,
+        20.0,
+        30.0,
+        32.5,
+        33.8,
+        35.0,
+        40.0,
+        80.0,
+        82.5,
+        85.0,
+        90.0,
+        100.0,
+        120.0,
+        160.0
+      ],
+      "failed_points": [
+        85.0,
+        90.0,
+        100.0,
+        120.0,
+        160.0
+      ],
+      "embeddings_per_s": 82.77,
+      "p95_ms": 72.209,
+      "p95_ms_by_bucket": {
+        "jpeg": 72.209
+      },
+      "lag_p99_ms": 0.82,
+      "mean_batch": 1.27,
+      "vram_peak_mib": 7400
+    },
+    {
+      "pair": 1,
+      "kind": "image",
+      "arm": "ort",
+      "best_passing_rate": 33.8,
+      "first_failing_rate": 35.0,
+      "limit": false,
+      "bounded": false,
+      "rates_run": [
+        10.0,
+        20.0,
+        30.0,
+        32.5,
+        33.8,
+        35.0,
+        40.0
+      ],
+      "failed_points": [
+        35.0,
+        40.0
+      ],
+      "embeddings_per_s": 34.22,
+      "p95_ms": 74.355,
+      "p95_ms_by_bucket": {
+        "jpeg": 74.355
+      },
+      "lag_p99_ms": 0.506,
+      "mean_batch": 1.14,
+      "vram_peak_mib": 8086
+    },
+    {
+      "pair": 2,
+      "kind": "text",
+      "arm": "native",
+      "best_passing_rate": 187.5,
+      "first_failing_rate": 195.0,
+      "limit": false,
+      "bounded": false,
+      "rates_run": [
+        30.0,
+        60.0,
+        120.0,
+        180.0,
+        187.5,
+        195.0,
+        210.0,
+        240.0
+      ],
+      "failed_points": [
+        195.0,
+        210.0,
+        240.0
+      ],
+      "embeddings_per_s": 189.2,
+      "p95_ms": 19.291,
+      "p95_ms_by_bucket": {
+        "16": 18.979,
+        "64": 19.35,
+        "128": 19.639
+      },
+      "lag_p99_ms": 0.906,
+      "mean_batch": 1.13,
+      "vram_peak_mib": 7416
+    },
+    {
+      "pair": 2,
+      "kind": "text",
+      "arm": "ort",
+      "best_passing_rate": null,
+      "first_failing_rate": 3.75,
+      "limit": false,
+      "bounded": true,
+      "rates_run": [
+        3.75,
+        7.5,
+        15.0,
+        30.0
+      ],
+      "failed_points": [
+        3.75,
+        7.5,
+        15.0,
+        30.0
+      ],
+      "embeddings_per_s": null,
+      "p95_ms": null,
+      "p95_ms_by_bucket": null,
+      "lag_p99_ms": null,
+      "mean_batch": null,
+      "vram_peak_mib": null
+    },
+    {
+      "pair": 2,
+      "kind": "image",
+      "arm": "native",
+      "best_passing_rate": 105.0,
+      "first_failing_rate": 110.0,
+      "limit": false,
+      "bounded": false,
+      "rates_run": [
+        10.0,
+        20.0,
+        30.0,
+        32.5,
+        33.8,
+        35.0,
+        40.0,
+        80.0,
+        100.0,
+        105.0,
+        110.0,
+        120.0,
+        160.0
+      ],
+      "failed_points": [
+        110.0,
+        120.0,
+        160.0
+      ],
+      "embeddings_per_s": 103.37,
+      "p95_ms": 74.125,
+      "p95_ms_by_bucket": {
+        "jpeg": 74.125
+      },
+      "lag_p99_ms": 0.681,
+      "mean_batch": 1.45,
+      "vram_peak_mib": 7400
+    },
+    {
+      "pair": 2,
+      "kind": "image",
+      "arm": "ort",
+      "best_passing_rate": 33.8,
+      "first_failing_rate": 35.0,
+      "limit": false,
+      "bounded": false,
+      "rates_run": [
+        10.0,
+        20.0,
+        30.0,
+        32.5,
+        33.8,
+        35.0,
+        40.0
+      ],
+      "failed_points": [
+        35.0,
+        40.0
+      ],
+      "embeddings_per_s": 32.53,
+      "p95_ms": 66.458,
+      "p95_ms_by_bucket": {
+        "jpeg": 66.458
+      },
+      "lag_p99_ms": 0.615,
+      "mean_batch": 1.09,
+      "vram_peak_mib": 9106
+    },
+    {
+      "pair": 3,
+      "kind": "text",
+      "arm": "native",
+      "best_passing_rate": 195.0,
+      "first_failing_rate": 202.5,
+      "limit": false,
+      "bounded": false,
+      "rates_run": [
+        30.0,
+        60.0,
+        120.0,
+        180.0,
+        195.0,
+        202.5,
+        210.0,
+        240.0
+      ],
+      "failed_points": [
+        202.5,
+        210.0,
+        240.0
+      ],
+      "embeddings_per_s": 196.83,
+      "p95_ms": 19.757,
+      "p95_ms_by_bucket": {
+        "16": 19.544,
+        "64": 19.433,
+        "128": 20.278
+      },
+      "lag_p99_ms": 3.9,
+      "mean_batch": 1.14,
+      "vram_peak_mib": 7416
+    },
+    {
+      "pair": 3,
+      "kind": "text",
+      "arm": "ort",
+      "best_passing_rate": null,
+      "first_failing_rate": 3.75,
+      "limit": false,
+      "bounded": true,
+      "rates_run": [
+        3.75,
+        7.5,
+        15.0,
+        30.0
+      ],
+      "failed_points": [
+        3.75,
+        7.5,
+        15.0,
+        30.0
+      ],
+      "embeddings_per_s": null,
+      "p95_ms": null,
+      "p95_ms_by_bucket": null,
+      "lag_p99_ms": null,
+      "mean_batch": null,
+      "vram_peak_mib": null
+    },
+    {
+      "pair": 3,
+      "kind": "image",
+      "arm": "native",
+      "best_passing_rate": 100.0,
+      "first_failing_rate": 105.0,
+      "limit": false,
+      "bounded": false,
+      "rates_run": [
+        10.0,
+        20.0,
+        25.0,
+        27.5,
+        28.8,
+        30.0,
+        40.0,
+        80.0,
+        100.0,
+        105.0,
+        110.0,
+        120.0,
+        160.0
+      ],
+      "failed_points": [
+        105.0,
+        110.0,
+        120.0,
+        160.0
+      ],
+      "embeddings_per_s": 97.38,
+      "p95_ms": 64.526,
+      "p95_ms_by_bucket": {
+        "jpeg": 64.526
+      },
+      "lag_p99_ms": 0.717,
+      "mean_batch": 1.36,
+      "vram_peak_mib": 7400
+    },
+    {
+      "pair": 3,
+      "kind": "image",
+      "arm": "ort",
+      "best_passing_rate": 28.8,
+      "first_failing_rate": 30.0,
+      "limit": false,
+      "bounded": false,
+      "rates_run": [
+        10.0,
+        20.0,
+        25.0,
+        27.5,
+        28.8,
+        30.0,
+        40.0
+      ],
+      "failed_points": [
+        30.0,
+        40.0
+      ],
+      "embeddings_per_s": 28.77,
+      "p95_ms": 68.473,
+      "p95_ms_by_bucket": {
+        "jpeg": 68.473
+      },
+      "lag_p99_ms": 0.462,
+      "mean_batch": 1.09,
+      "vram_peak_mib": 8016
+    }
+  ],
+  "ratios": {
+    "text": [
+      {
+        "pair": 1,
+        "ratio": null,
+        "outcome": "unbounded",
+        "bounded": true,
+        "reason": "ort passed no rate; the lowest it ran was 3.75/s"
+      },
+      {
+        "pair": 2,
+        "ratio": null,
+        "outcome": "unbounded",
+        "bounded": true,
+        "reason": "ort passed no rate; the lowest it ran was 3.75/s"
+      },
+      {
+        "pair": 3,
+        "ratio": null,
+        "outcome": "unbounded",
+        "bounded": true,
+        "reason": "ort passed no rate; the lowest it ran was 3.75/s"
+      }
+    ],
+    "image": [
+      {
+        "pair": 1,
+        "ratio": 0.413,
+        "outcome": "ratio",
+        "reason": null,
+        "bounded": false
+      },
+      {
+        "pair": 2,
+        "ratio": 0.315,
+        "outcome": "ratio",
+        "reason": null,
+        "bounded": false
+      },
+      {
+        "pair": 3,
+        "ratio": 0.295,
+        "outcome": "ratio",
+        "reason": null,
+        "bounded": false
+      }
+    ]
+  },
+  "claims": {
+    "text": {
+      "name": "claim 1",
+      "ratio": "native / ort",
+      "threshold": 1.2,
+      "target_p95_ms": 20.0,
+      "pair_ratios": [
+        null,
+        null,
+        null
+      ],
+      "pair_outcomes": [
+        "unbounded",
+        "unbounded",
+        "unbounded"
+      ],
+      "pairs_with_ratio": 0,
+      "median": null,
+      "median_unbounded": true,
+      "range": [
+        null,
+        null
+      ],
+      "pairs_meeting_threshold": 3,
+      "split": false,
+      "verdict": "holds",
+      "note": "at least one ceiling in these ratios is a bound, not a bracketed 5% ceiling; 3 pair(s) have no numeric ratio (ort passed no rate; the lowest it ran was 3.75/s)"
+    },
+    "image": {
+      "name": "claim 2",
+      "ratio": "ort / native",
+      "threshold": 0.9,
+      "target_p95_ms": 75.0,
+      "pair_ratios": [
+        0.413,
+        0.315,
+        0.295
+      ],
+      "pair_outcomes": [
+        "ratio",
+        "ratio",
+        "ratio"
+      ],
+      "pairs_with_ratio": 3,
+      "median": 0.315,
+      "median_unbounded": false,
+      "range": [
+        0.295,
+        0.413
+      ],
+      "pairs_meeting_threshold": 0,
+      "split": false,
+      "verdict": "falsified"
+    }
+  },
+  "gates": {
+    "sessions": [
+      {
+        "pair": 1,
+        "arm": "native",
+        "round": 1,
+        "parity_exit_code": 0,
+        "parity_passed": true,
+        "cosine_vs_fp32": {
+          "triton_text": {
+            "min": 0.9998840093612671,
+            "mean": 0.9999746680259705,
+            "n": 11
+          },
+          "triton_image": {
+            "min": 0.9999146461486816,
+            "mean": 0.9999685287475586,
+            "n": 16
+          }
+        },
+        "retrieval_matches_fp32": true,
+        "provenance": {
+          "onnx": {
+            "text.onnx": "f63343800df04d6d60e41b3af83ee3f51f30a3d2f5b863df9cb23ed9a5b38d49",
+            "text.onnx.data": "fa7f27e7f380acd264345a350eb103b92680040ac3a09cd2ac4b567fa25a8c07",
+            "image.onnx": "858e43a7de80b4fb74e91ad3cdbc1a9f032c7f3cde13fbabc3c9322051aa27ce",
+            "image.onnx.data": "a5efd6c02d470c168e38f08b6ba004c56054896783264d0003085a17c8736da7"
+          },
+          "plans": {
+            "text.plan": "35e1646fb23c965609addbf7a980107dc571640c372ca3ce1d4c7a921aba091b",
+            "image.plan": "3e4c34c42ca976242d6ee3ea016267c44d7b8aba857cf63ae2fb2d13c8fcd2a8"
+          }
+        },
+        "device_idle_mib": 3377,
+        "device_peak_mib": 7430
+      },
+      {
+        "pair": 1,
+        "arm": "ort",
+        "round": 1,
+        "parity_exit_code": 0,
+        "parity_passed": true,
+        "cosine_vs_fp32": {
+          "triton_text": {
+            "min": 0.9999945163726807,
+            "mean": 0.9999982714653015,
+            "n": 11
+          },
+          "triton_image": {
+            "min": 0.9998971819877625,
+            "mean": 0.9999488592147827,
+            "n": 16
+          }
+        },
+        "retrieval_matches_fp32": true,
+        "provenance": {
+          "onnx": {
+            "text.onnx": "f63343800df04d6d60e41b3af83ee3f51f30a3d2f5b863df9cb23ed9a5b38d49",
+            "text.onnx.data": "fa7f27e7f380acd264345a350eb103b92680040ac3a09cd2ac4b567fa25a8c07",
+            "image.onnx": "858e43a7de80b4fb74e91ad3cdbc1a9f032c7f3cde13fbabc3c9322051aa27ce",
+            "image.onnx.data": "a5efd6c02d470c168e38f08b6ba004c56054896783264d0003085a17c8736da7"
+          }
+        },
+        "device_idle_mib": 3450,
+        "device_peak_mib": 8101
+      },
+      {
+        "pair": 2,
+        "arm": "native",
+        "round": 1,
+        "parity_exit_code": 0,
+        "parity_passed": true,
+        "cosine_vs_fp32": {
+          "triton_text": {
+            "min": 0.9998840093612671,
+            "mean": 0.9999746680259705,
+            "n": 11
+          },
+          "triton_image": {
+            "min": 0.9999146461486816,
+            "mean": 0.9999685287475586,
+            "n": 16
+          }
+        },
+        "retrieval_matches_fp32": true,
+        "provenance": {
+          "onnx": {
+            "text.onnx": "f63343800df04d6d60e41b3af83ee3f51f30a3d2f5b863df9cb23ed9a5b38d49",
+            "text.onnx.data": "fa7f27e7f380acd264345a350eb103b92680040ac3a09cd2ac4b567fa25a8c07",
+            "image.onnx": "858e43a7de80b4fb74e91ad3cdbc1a9f032c7f3cde13fbabc3c9322051aa27ce",
+            "image.onnx.data": "a5efd6c02d470c168e38f08b6ba004c56054896783264d0003085a17c8736da7"
+          },
+          "plans": {
+            "text.plan": "35e1646fb23c965609addbf7a980107dc571640c372ca3ce1d4c7a921aba091b",
+            "image.plan": "3e4c34c42ca976242d6ee3ea016267c44d7b8aba857cf63ae2fb2d13c8fcd2a8"
+          }
+        },
+        "device_idle_mib": 3393,
+        "device_peak_mib": 7431
+      },
+      {
+        "pair": 2,
+        "arm": "ort",
+        "round": 1,
+        "parity_exit_code": 0,
+        "parity_passed": true,
+        "cosine_vs_fp32": {
+          "triton_text": {
+            "min": 0.9999945163726807,
+            "mean": 0.9999982714653015,
+            "n": 11
+          },
+          "triton_image": {
+            "min": 0.9998971819877625,
+            "mean": 0.9999488592147827,
+            "n": 16
+          }
+        },
+        "retrieval_matches_fp32": true,
+        "provenance": {
+          "onnx": {
+            "text.onnx": "f63343800df04d6d60e41b3af83ee3f51f30a3d2f5b863df9cb23ed9a5b38d49",
+            "text.onnx.data": "fa7f27e7f380acd264345a350eb103b92680040ac3a09cd2ac4b567fa25a8c07",
+            "image.onnx": "858e43a7de80b4fb74e91ad3cdbc1a9f032c7f3cde13fbabc3c9322051aa27ce",
+            "image.onnx.data": "a5efd6c02d470c168e38f08b6ba004c56054896783264d0003085a17c8736da7"
+          }
+        },
+        "device_idle_mib": 3376,
+        "device_peak_mib": 9121
+      },
+      {
+        "pair": 3,
+        "arm": "native",
+        "round": 1,
+        "parity_exit_code": 0,
+        "parity_passed": true,
+        "cosine_vs_fp32": {
+          "triton_text": {
+            "min": 0.9998840093612671,
+            "mean": 0.9999746680259705,
+            "n": 11
+          },
+          "triton_image": {
+            "min": 0.9999146461486816,
+            "mean": 0.9999685287475586,
+            "n": 16
+          }
+        },
+        "retrieval_matches_fp32": true,
+        "provenance": {
+          "onnx": {
+            "text.onnx": "f63343800df04d6d60e41b3af83ee3f51f30a3d2f5b863df9cb23ed9a5b38d49",
+            "text.onnx.data": "fa7f27e7f380acd264345a350eb103b92680040ac3a09cd2ac4b567fa25a8c07",
+            "image.onnx": "858e43a7de80b4fb74e91ad3cdbc1a9f032c7f3cde13fbabc3c9322051aa27ce",
+            "image.onnx.data": "a5efd6c02d470c168e38f08b6ba004c56054896783264d0003085a17c8736da7"
+          },
+          "plans": {
+            "text.plan": "35e1646fb23c965609addbf7a980107dc571640c372ca3ce1d4c7a921aba091b",
+            "image.plan": "3e4c34c42ca976242d6ee3ea016267c44d7b8aba857cf63ae2fb2d13c8fcd2a8"
+          }
+        },
+        "device_idle_mib": 3377,
+        "device_peak_mib": 7431
+      },
+      {
+        "pair": 3,
+        "arm": "native",
+        "round": 2,
+        "parity_exit_code": 0,
+        "parity_passed": true,
+        "cosine_vs_fp32": {
+          "triton_text": {
+            "min": 0.9998840093612671,
+            "mean": 0.9999746680259705,
+            "n": 11
+          },
+          "triton_image": {
+            "min": 0.9999146461486816,
+            "mean": 0.9999685287475586,
+            "n": 16
+          }
+        },
+        "retrieval_matches_fp32": true,
+        "provenance": {
+          "onnx": {
+            "text.onnx": "f63343800df04d6d60e41b3af83ee3f51f30a3d2f5b863df9cb23ed9a5b38d49",
+            "text.onnx.data": "fa7f27e7f380acd264345a350eb103b92680040ac3a09cd2ac4b567fa25a8c07",
+            "image.onnx": "858e43a7de80b4fb74e91ad3cdbc1a9f032c7f3cde13fbabc3c9322051aa27ce",
+            "image.onnx.data": "a5efd6c02d470c168e38f08b6ba004c56054896783264d0003085a17c8736da7"
+          },
+          "plans": {
+            "text.plan": "35e1646fb23c965609addbf7a980107dc571640c372ca3ce1d4c7a921aba091b",
+            "image.plan": "3e4c34c42ca976242d6ee3ea016267c44d7b8aba857cf63ae2fb2d13c8fcd2a8"
+          }
+        },
+        "device_idle_mib": 2290,
+        "device_peak_mib": 6331
+      },
+      {
+        "pair": 3,
+        "arm": "ort",
+        "round": 1,
+        "parity_exit_code": 0,
+        "parity_passed": null,
+        "cosine_vs_fp32": null,
+        "retrieval_matches_fp32": null,
+        "provenance": {
+          "onnx": {
+            "text.onnx": "f63343800df04d6d60e41b3af83ee3f51f30a3d2f5b863df9cb23ed9a5b38d49",
+            "text.onnx.data": "fa7f27e7f380acd264345a350eb103b92680040ac3a09cd2ac4b567fa25a8c07",
+            "image.onnx": "858e43a7de80b4fb74e91ad3cdbc1a9f032c7f3cde13fbabc3c9322051aa27ce",
+            "image.onnx.data": "a5efd6c02d470c168e38f08b6ba004c56054896783264d0003085a17c8736da7"
+          }
+        },
+        "device_idle_mib": 3392,
+        "device_peak_mib": 14816
+      },
+      {
+        "pair": 3,
+        "arm": "ort",
+        "round": 2,
+        "parity_exit_code": 0,
+        "parity_passed": null,
+        "cosine_vs_fp32": null,
+        "retrieval_matches_fp32": null,
+        "provenance": {
+          "onnx": {
+            "text.onnx": "f63343800df04d6d60e41b3af83ee3f51f30a3d2f5b863df9cb23ed9a5b38d49",
+            "text.onnx.data": "fa7f27e7f380acd264345a350eb103b92680040ac3a09cd2ac4b567fa25a8c07",
+            "image.onnx": "858e43a7de80b4fb74e91ad3cdbc1a9f032c7f3cde13fbabc3c9322051aa27ce",
+            "image.onnx.data": "a5efd6c02d470c168e38f08b6ba004c56054896783264d0003085a17c8736da7"
+          }
+        },
+        "device_idle_mib": 2907,
+        "device_peak_mib": 15335
+      },
+      {
+        "pair": 3,
+        "arm": "ort",
+        "round": 3,
+        "parity_exit_code": 0,
+        "parity_passed": true,
+        "cosine_vs_fp32": {
+          "triton_text": {
+            "min": 0.9999945163726807,
+            "mean": 0.9999982714653015,
+            "n": 11
+          },
+          "triton_image": {
+            "min": 0.9998971819877625,
+            "mean": 0.9999488592147827,
+            "n": 16
+          }
+        },
+        "retrieval_matches_fp32": true,
+        "provenance": {
+          "onnx": {
+            "text.onnx": "f63343800df04d6d60e41b3af83ee3f51f30a3d2f5b863df9cb23ed9a5b38d49",
+            "text.onnx.data": "fa7f27e7f380acd264345a350eb103b92680040ac3a09cd2ac4b567fa25a8c07",
+            "image.onnx": "858e43a7de80b4fb74e91ad3cdbc1a9f032c7f3cde13fbabc3c9322051aa27ce",
+            "image.onnx.data": "a5efd6c02d470c168e38f08b6ba004c56054896783264d0003085a17c8736da7"
+          }
+        },
+        "device_idle_mib": 2271,
+        "device_peak_mib": 8018
+      }
+    ],
+    "contaminated_sessions": 2,
+    "evidence": {
+      "gpu_fit": "passed",
+      "parity": "passed",
+      "placement": "passed",
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "driver": "610.88",
+      "device_total_mib": 16303,
+      "idle_mib": 3440,
+      "parity_exit_code": 0,
+      "logs_exit_code": 0,
+      "peak_mib": 7102
+    },
+    "placement": {
+      "image": {
+        "shape_work": 125,
+        "control_work": 0,
+        "ort_generated_shape_gathers": 25,
+        "unexplained": [],
+        "cpu_nodes": 150,
+        "cuda_nodes": 1880,
+        "cpu_ops": {
+          "Slice": 72,
+          "Concat": 49,
+          "Gather": 27,
+          "Add": 2
+        },
+        "cuda_heavy_ops": {
+          "Conv": 1,
+          "MatMul": 192,
+          "Softmax": 24,
+          "Gemm": 1,
+          "FusedMatMul": 25
+        }
+      },
+      "text": {
+        "shape_work": 78,
+        "control_work": 1,
+        "ort_generated_shape_gathers": 14,
+        "unexplained": [],
+        "cpu_nodes": 93,
+        "cuda_nodes": 1154,
+        "cpu_ops": {
+          "Squeeze": 2,
+          "Cast": 1,
+          "Concat": 33,
+          "Slice": 42,
+          "ArgMax": 1,
+          "Gather": 14
+        },
+        "cuda_heavy_ops": {
+          "MatMul": 112,
+          "Softmax": 14,
+          "Gemm": 1,
+          "FusedMatMul": 14
+        }
+      }
+    }
+  }
+}

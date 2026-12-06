@@ -1,0 +1,39 @@
+{
+  "arm": "ort",
+  "kind": "image",
+  "model": "image_ort",
+  "ensemble": "image_embed",
+  "rate": 20.0,
+  "trace_hash": "e4b65f10a96911f121ab19b66514f8a009fa1e1ad2a111c2b3033e27e2442a54",
+  "seed": "clipstral-cycle2:pair3:image",
+  "settled_s": 3.0,
+  "warmup_verdict": "pass",
+  "vram_peak_mib": 7881,
+  "stats": {
+    "scheduled": 1193,
+    "completed": 1193,
+    "errors": 0,
+    "timeouts": 0,
+    "skipped": 0,
+    "elapsed_s": 59.94,
+    "drain_s": 0.027,
+    "embeddings_per_s": 19.9,
+    "p95_ms": 59.785,
+    "p95_ms_by_bucket": {
+      "jpeg": 59.785
+    },
+    "counts_by_bucket": {
+      "jpeg": 1193
+    },
+    "lag_p99_ms": 0.503,
+    "lag_max_ms": 11.716,
+    "target_p95_ms": 75.0,
+    "verdict": "pass",
+    "batch_counts": {
+      "1": 1089,
+      "2": 46,
+      "3": 4
+    },
+    "batch_reconciled": true
+  }
+}

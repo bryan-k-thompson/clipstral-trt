@@ -132,7 +132,13 @@ def gpu_used_mib() -> int:
 
 
 class VramSampler:
-    """Polls nvidia-smi and reports the peak device memory used above the level seen at start."""
+    """Polls nvidia-smi and reports the peak device memory used above the level seen at start.
+
+    One failed poll is skipped (nvidia-smi under WSL fails now and then); MAX_MISSED polls in a row make the
+    peak unmeasured, and reading it then raises.
+    """
+
+    MAX_MISSED = 5
 
     def __init__(self, interval_s: float = 0.2) -> None:
         self.interval_s = interval_s
@@ -142,12 +148,16 @@ class VramSampler:
         self._thread = threading.Thread(target=self._run, daemon=True)
 
     def _run(self) -> None:
+        missed = 0
         while not self._stop.is_set():
             try:
                 self._peak = max(self._peak, gpu_used_mib())
+                missed = 0
             except Exception as exc:  # noqa: BLE001 - surfaced by .peak, never reported as a number
-                self.error = exc
-                return
+                missed += 1
+                if missed >= self.MAX_MISSED:
+                    self.error = exc
+                    return
             time.sleep(self.interval_s)
 
     def __enter__(self) -> "VramSampler":
@@ -196,5 +206,10 @@ def parity_failures(cosine_rows: dict, triton_matches_fp32: bool) -> list[str]:
 
 def write_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    temp = path.with_name(f".{path.name}.tmp")  # rename into place: a reader never sees half a file
+    try:
+        temp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
     get_logger("io").info("wrote %s", path)

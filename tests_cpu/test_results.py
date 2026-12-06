@@ -1,6 +1,7 @@
 """Timing summary, trtexec parsing and the parity gate that the benchmark and report depend on."""
 
 import json
+import subprocess
 import sys
 import types
 
@@ -172,3 +173,20 @@ def test_make_all_stops_triton_when_a_triton_step_fails():
     line = next(ln for ln in out.splitlines() if "scripts/serve.sh" in ln)
     assert line.startswith("trap 'docker rm -f") and "EXIT" in line.split("scripts/serve.sh")[0]
     assert "scripts/report.py" in line  # every step that needs Triton runs under the trap
+
+
+def test_vram_sampler_skips_one_failed_poll_but_not_a_run_of_them(monkeypatch):
+    seq = iter([1000, None, 1500, None, None, None, None, None])  # a single failure, then five in a row
+
+    def poll():
+        value = next(seq)
+        if value is None:
+            raise subprocess.CalledProcessError(255, "nvidia-smi")
+        return value
+
+    monkeypatch.setattr(common, "gpu_used_mib", poll)
+    with common.VramSampler(interval_s=0.001) as vram:
+        vram._thread.join(timeout=2)
+    assert vram._peak == 1500  # the poll after the single failure was still taken
+    with pytest.raises(RuntimeError, match="VRAM sampling failed"):
+        vram.peak
